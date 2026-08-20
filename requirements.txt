@@ -1,0 +1,6 @@
+pytz
+pika
+pyyaml
+cuda-python
+opencv-python
+minio

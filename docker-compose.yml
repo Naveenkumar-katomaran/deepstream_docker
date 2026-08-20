@@ -1,0 +1,19 @@
+services:
+  deepstream:
+    image: my-deepstream:latest
+    build:
+      context: .
+      dockerfile: deepstream.dockerfile
+    container_name: my-deepstream
+    stdin_open: true
+    tty: true
+    network_mode: host
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, video, compute, utility]
+    working_dir: /workspace
